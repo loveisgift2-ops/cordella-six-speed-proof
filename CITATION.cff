@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the main Zenodo preprint for the six-speed proof, and the companion preprint for its arithmetic, Fourier and sampling results."
+title: "Research materials for the Cordella six-speed denominator conjecture"
+authors:
+  - name: "Rolling Bear"
+repository-code: "https://github.com/loveisgift2-ops/cordella-six-speed-proof"
+url: "https://doi.org/10.5281/zenodo.24432050"
+license: CC-BY-4.0
+preferred-citation:
+  type: report
+  title: "Odd reduced denominators below one sixth for six integral speeds"
+  authors:
+    - name: "Rolling Bear"
+  year: 2026
+  doi: "10.5281/zenodo.24432050"
+references:
+  - type: report
+    title: "One Clock, Several Frequencies: Arithmetic and Fourier Certificates from the Six-Speed Lonely Runner Problem, with an Application to Magnetic Diagnostic Arrays"
+    authors:
+      - name: "Rolling Bear"
+    year: 2026
+    doi: "10.5281/zenodo.24432210"

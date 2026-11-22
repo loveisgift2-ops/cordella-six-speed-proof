@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={One Clock, Several Frequencies}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathbb T}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\Z}}
+\title{\textbf{One Clock, Several Frequencies}\\[4pt]\large Arithmetic and Fourier certificates from the six-speed Lonely Runner problem, with an application to magnetic diagnostic arrays}
+\hypersetup{pdfauthor={Rolling Bear}}\author{Rolling Bear\\{\small Independent Researcher}}\date{22 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a collection of integer frequencies the curve traced by one clock is a one-dimensional subgroup of a torus. Two questions about this curve admit exact certificates: whether prescribed phases come from one clock, and whether all frequencies avoid an interval at one instant. We extract lattice and finite Fourier certificates from the CAX archive, give their hypotheses and proofs, and compare an explicit fast-frequency threshold with the earlier results of Kravitz. Of 44 archived comparisons, only the fast-frequency threshold was identified for closer quantitative comparison. In particular an earlier explicit bound is stronger on the zero residue class. For magnetic diagnostic arrays we give the precise condition under which positive spatial weights transfer a finite Fourier certificate to existing sensor positions. Three unequally spaced positions illustrate how exact cancellation at one harmonic can coexist with leakage at every higher harmonic. No device measurements are used.
+\end{abstract}
+
+\section{Introduction}
+Given several periodic signals, a time at which each signal separately has a specified property need not yield a time at which all signals have it. With commensurate frequencies the admissible phase vectors form a closed curve. Arithmetic relations describe membership in this curve. Integration of a trigonometric polynomial along the same curve can certify a simultaneous event without reconstructing a phase vector first. This distinction also matters when the available samples are spatially fixed.
+
+Our source is a collection assembled in the course of studying Conjecture 6.2 of Cordella \cite{cordella}. The conjecture concerns the reduced denominator of a six-speed \emph{value} below $1/6$. The CAX collection records an internal proof and a subsequent local independent reconstruction. External peer review and proof-assistant kernel verification have not been performed. None of the results used below requires accepting the conjecture. Our organizing question is which statements can be reused when the speeds become frequencies or the samples become sensor angles.
+
+\section{Mathematical setting and source provenance}
+Write $\T=\R/\Z$, $\dist{x}=\min_{k\in\Z}|x-k|$ and
+\[
+ f_U(t)=\min_{i\le n}\dist{u_i t},\qquad M(U)=\max_{t\in\T} f_U(t).
+\]
+Here $U=(u_1,\ldots,u_n)$ is a finite nonempty list of positive integers. Continuity on the circle gives the maximum. Dividing all speeds by $G=\gcd(U)$ preserves the value: a witness $t$ for $U/G$ lifts to $t/G$ for $U$. Frequencies are divided together, while the value and the denominator of a witness have distinct meanings.
+
+We use stable identifiers from the CAX atlas \cite{atlas}. BASIC contains 265 primary texts in a 980-page reader. PREMIUM keeps the first sealed Cross-210 text distinct from its later reading copy and nine-page paper. ULTIMATE contains the 29-page independent reconstruction and its arithmetic checks. The catalogue accompanies this paper with source identifiers, line ranges, parent records and domains. A local status applies to the implication with its stated hypotheses. Replaying a previously published test with the same data measures reproducibility. It supplies no second dataset or external review.
+
+\section{Arithmetic certificates on the original torus}
+\begin{theorem}[A bounded basis adapted to a flag, L01]\label{th:flag}
+Let $b_1,\ldots,b_s\in\Z^n$ be linearly independent, $b_1$ primitive,
+$\|b_j\|_\infty\le K_j$ and $K_j\ge\sum_{i<j}K_i$ for $j\ge2$. Put
+$L_j=\Z^n\cap\operatorname{span}_{\R}(b_1,\ldots,b_j)$.
+There are $\beta_j\in L_j$ with $\beta_1=b_1$, $\|\beta_j\|_\infty\le K_j$ and $L_j=\sum_{i\le j}\Z\beta_i$ for every $j$.
+\end{theorem}
+\begin{proof}
+Each inclusion $L_{j-1}\subset L_j$ is saturated, so its quotient is free of rank one. Orient a generator so that the image of $b_j$ is a positive multiple $h$ of it. At $h=1$ take $\beta_j=b_j$. Otherwise choose a lift $v$. Write $b_j=hv+\sum_{i<j}c_i\beta_i$. Replacing $v$ by an integral translate in $L_{j-1}$ makes the coefficients in $v-b_j/h$ have magnitude at most $1/2$. Thus $\|v\|_\infty\le K_j/h+\sum_{i<j}K_i/2\le K_j$. Take $\beta_j=v$. Primitivity starts the induction.
+\end{proof}
+Smith invariant factors determine the index of a specified lattice \cite{stanley}; the extra conclusion here concerns simultaneous norm bounds along a prescribed flag. Parity properties of the input rows do not pass automatically to the resulting basis.
+
+For the six-speed phase test L02, let $B$ have as rows a full integral basis of $\{\ell\in\Z^6:\ell\cdot U=0\}$, with $U$ primitive. Then $By=0$ in $\T^5$ exactly when $y=tU$ in $\T^6$. Indeed choose $a\cdot U=1$ with $a$ integral. Every $e_i-u_i a$ lies in the annihilator, so $y_i=u_i(a\cdot y)$ in $\T$. The reverse follows by multiplication. Five real-independent rows may span a proper finite-index sublattice. Already for $U=(1,1)$ the row $(2,-2)$ accepts $(1/2,0)$; the diagonal orbit misses it.
+
+\begin{theorem}[Closed odd centres, L05]\label{th:center}
+For a primitive positive vector $U$ of mixed parity, $n\ge2$, and an odd integer $N\ge3$,
+$M(U)\ge(N-1)/(2N)$ if and only if there exist $P\in\R$ and $C\in(2\Z+1)^n$ such that
+\[
+ |C_i-2u_iP|\le1,\qquad
+ N\mid u_i C_j-u_j C_i\quad(i,j\le n).
+\]
+\end{theorem}
+\begin{proof}
+At a witness $\tau$, the odd integer $2\lfloor u_i\tau\rfloor+1$ differs from $2u_i\tau$ by at most $1/N$. Multiply all these centres and the time by $N$. Conversely take $z\cdot U=1$ in integers and $b=z\cdot C$. Multiplying the minor congruences by $z_j$ and summing gives $C_i\equiv b u_i\bmod N$. Select $a$ with $2a\equiv b\bmod N$. Then $(C_i-2au_i)/N$ is odd and differs from $2u_i(P-a)/N$ by at most $1/N$. The one time $(P-a)/N$ works for all coordinates, including equality.
+\end{proof}
+The closed inequalities permit two centre choices at a boundary. One must use the same $C$ throughout. The determinantal divisors are classical; the two directions above specify the time and threshold to which they apply.
+
+\begin{proposition}[Lifting an existing clock, T04]\label{prop:root}
+If $f_U(\tau)\ge h$, $0<h\le1/2$, $m\ge2$, and $a$ is a further positive speed, set $n=m/\gcd(a,m)$ and $\theta=a\tau/m$. Some $T=(\tau+k)/m$, $0\le k<n$, satisfies
+\[
+ f_{(U,a)}(T)\ \ge\ \min\left\{h/m,\ \tfrac12-\dist{n(\theta-1/2)}/n\right\}.
+\]
+\end{proposition}
+\begin{proof}
+For every lift, $m\dist{u_iT}\ge\dist{mu_iT}=\dist{u_i\tau}$. The $a$-phases of the $n$ lifts are exactly $\theta+j/n$ modulo one. Their closest distance to $1/2$ is $\dist{n(\theta-1/2)}/n$. Choose that lift.
+\end{proof}
+This result accepts a physical core time as input. A point in a projected quotient would first require a lift to that core time.
+
+\section{Comparison with prior work}
+The comparison unit in Table~\ref{tab:grades} is one of 44 selected, deduplicated propositions. Grades compare the named references and the stated quantifiers. They are neither a count of all archival nodes nor a test for worldwide priority. Smith theory explains the index identities; the truncated moment problem on an interval underlies the common-phase description in F02; discrete orthogonality explains exact quadrature of a finite Fourier polynomial \cite{stanley,tref}. The supplementary comparison supplies the actual mismatch or matching argument per row.
+\begin{table}[ht]\centering\small
+\begin{tabular}{clrl}\toprule
+Grade&Meaning&Count&Example\\\midrule
+A&Equivalent to a known statement&2&L07, determinantal divisor\\
+B&Specialization or direct application&16&F05, exact quadrature\\
+C&Candidate for quantitative comparison&1&T08, fast added speed\\
+D&Different hypotheses or conclusions&20&L01, bounded flag\\
+E&Identical statement not located&5&F06, pointwise separator\\\bottomrule
+\end{tabular}\caption{Frozen atlas grades; no priority determination.}\label{tab:grades}
+\end{table}
+A dimension restriction is substantive. For instance R03 obtains three independent bounded odd-sum relations for the six-speed problem when $M(W)\le1/6$ (each coordinate has modulus at most four). The argument below for a polynomial separator works with arbitrary numbers of variables where stated; it supplies no such rank theorem in other dimensions.
+
+\section{An explicit fast-frequency boundary}
+\begin{theorem}[R506, T08]\label{th:fast}
+Fix a finite positive integer core $U$, $V=\max U$ and $0<\mu=M(U)<1/2$. Let $\tau_j=A_j/D_j$ run over \emph{all} its maximizing times on the circle, in lowest terms. Write $+a_j,-b_j$ for the actual adjacent slopes of $f_U$. Add an integer speed $W>8V^4$. If some $\dist{W\tau_j}\ge\mu$, then $M(U,W)=\mu$. Otherwise let $x_j\equiv W\tau_j\bmod1$ be centred, $|x_j|<\mu$. From each peak collect
+\[
+ (d,s)=(a_j(\mu+x_j),a_j),\qquad(b_j(\mu-x_j),b_j).
+\]
+Select minimum $d$, breaking ties by maximum $s$. Then $M(U,W)=\mu-d/(W+s)$. The actual witnesses for the left and right candidates are respectively
+\[
+ \tau_j-\frac{\mu+x_j}{W+a_j},\qquad
+ \tau_j+\frac{\mu-x_j}{W+b_j}.
+\]
+\end{theorem}
+\begin{proof}
+The envelope $f_U$ is piecewise affine, with nonzero integer slopes of modulus at most $V$ and integer intercepts on its affine pieces. Its vertices are cusps or intersections, with time and value denominators at most $2V$. Distinct vertex heights differ by at least $1/(4V^2)$. For $\eta=1/(8V^2)$ each component of $f_U>\mu-\eta$ consists of the adjacent sides of a single maximal peak. The Lipschitz constant is at most $V$. A mobile half-integer within $1/W$ of a peak gives a height greater than $\mu-\eta$. Thus every maximizer for the augmented core lies in such a component.
+
+In the nonsurviving case both displayed intersections lie within $1/W<\eta/V$ of their peak. At each, the mobile distance equals the height on the corresponding side. Farther out on that side the core height only decreases within the component. Between peak and intersection the mobile distance is bounded by the larger of the two endpoint distances, since its unwrapped phase stays in $[-\mu,\mu]$. At least one intersection attains at least $|x_j|$ (the right one if $x_j\ge0$). This yields the two candidates per component. The denominator of each $d$ divides $D_j\le2V$ and $0<d<V$. Distinct $d$'s differ by at least $1/(4V^2)$. In comparing two deficits, $W(d_2-d_1)$ dominates the cross term $d_1s_2-d_2s_1$ under the stated bound. Equal $d$ favors larger $s$. In the surviving case the core already imposes the upper bound $\mu$.
+\end{proof}
+The finite list depends on $W\bmod\operatorname{lcm}_jD_j$. The actual witness and its denominator still use the original $W$. For $U=(1,2)$, $V=2$, $W=129>128$, the zero-residue formula gives $43/130$; the supplementary code also obtains this value by continuous-time maximization.
+
+\paragraph{Comparison with Kravitz.}
+For an increasing positive core $v_1<\cdots<v_{n-1}=V$ with peak value $L$, Kravitz studies adding $v_n$ along fixed classes modulo the least common multiple of all peak-time denominators \cite{kravitz,kravitzpre}. On the zero class the formula is $Lv_n/(v_n+s)$, with $s$ the least of the relevant adjacent speed magnitudes over all peaks. This agrees with Theorem~\ref{th:fast}. The remark following preprint Lemma 9.4 explicitly permits $v_n>4V^3v_1$. Since $v_1\le V$, that bound is smaller than $8V^4$ on its domain. For a fixed admissible class $Q$, with $\dist{Q\tau_j}<L$ for every $j$, the eventual formula also uses peak slopes and centred residues (published Lemmas 6.4 and 6.9; preprint Lemmas 9.4 and 10.1). The preprint does not compute a cutoff in the general admissible-class argument. R506 supplies one directly evaluable cutoff for all the classes, the survival test and actual signed witness times. We compare the scopes and verify the zero-class identity. We claim neither an optimal cutoff nor a first explicit estimate in the literature.
+
+
+\section{Fourier certificates and multiphase sampling}
+For $u=\cos(2\pi t)$ put $p(t)=[(5u-3)(10u-9)]^2/23104$. Write $p(t)=\sum_{k=-4}^4 c_k e^{2\pi i kt}$. Its real coefficients in order $k=0,\ldots,4$ are
+\[
+ (c_0,c_1,c_2,c_3,c_4)=
+ (23316,-19350,10825,-3750,625)/92416,\qquad c_{-k}=c_k.
+\]
+The quadratic $50u^2-75u+27$ has absolute value at most 152 on $[-1,1]$. On $[1/2,1]$ it lies in $[-9/8,2]$. Hence $0\le p\le1$, with $p\le\delta=1/5776$ when $\dist{t}\le1/6$. Alternatively these identities follow from the Chebyshev cosine representation \cite{dlmf}.
+
+\begin{theorem}[One-time finite certificate, F05]\label{th:four}
+For six positive integer frequencies $W=(w_1,\ldots,w_6)$ set $N=4\sum_i w_i+1$ and
+\[
+ \Phi(W)=\sum_{\substack{k\in\{-4,\ldots,4\}^6\\ k\cdot W=0}}
+                  \prod_{i=1}^6 c_{k_i}-\delta.
+\]
+If $\Phi(W)>0$, then some $0\le j<N$ has $f_W(j/N)>1/6$.
+\end{theorem}
+\begin{proof}
+Expansion of $P_W(t)=\prod_i p(w_it)$ shows that its integral is exactly the displayed sum before subtracting $\delta$. Its Fourier support lies in $[-(N-1),N-1]$. Hence no nonzero frequency aliases to zero on the $N$-point grid. The grid average equals the integral. If at every grid point some coordinate had distance at most $1/6$, each corresponding product would be at most $\delta$. Strict positivity of $\Phi$ rules that out.
+\end{proof}
+This proves exactness for the mean alone. Full interpolation of every coefficient from that grid would require a different bandwidth argument. The sign of a Fourier coefficient can be negative; the values of $p$ and the quadrature weights used here are nonnegative.
+
+\paragraph{Two controls from the archive.}
+For $(10,11,19,200,2001,20003)$ one gets $\Phi\approx 2.763\,10^{-5}>0$. The simpler time $1/15$ already gives distance at least $4/15$. For $(1,2,3,5,8,19)$ the coefficient sum gives $\Phi<0$ although $f_W(3/11)=M(W)=2/11$. The exact signed fractions and a replay script are supplied. A negative certificate therefore leaves the physical question open. The first filter was proposed in the external NEON exercise and checked in Cross-201; these two data points are archival controls.
+
+\paragraph{Deletion terms on one clock (F06--F07).}
+For $n\ge2$, $x_i\in[0,1]$, and $0<\delta<1$, put
+\[
+ H(x)=\prod_i x_i-\frac{\delta}{1+(n-1)\delta}
+                  \sum_j\prod_{i\ne j}x_i .
+\]
+If $\min x_i\le\delta$, then $H(x)\le0$: zeros give the result directly, and otherwise $\sum_i1/x_i\ge1/\delta+n-1$. In the six-speed F07 specialization use the \emph{different} filter $x_i(t)=(32u_i^2-48u_i+17)^2/9409$ with $u_i=\cos(2\pi w_i t)$. The numerator before squaring lies in $[-1,1]$ for $u_i\in[1/2,1]$ and has modulus at most 97 on $[-1,1]$. Thus the bad-arc threshold is $1/9409$. With $J_I=\int_{\T}\prod_{i\in I}x_i(t)\,dt$, positivity of
+\[
+ J_{\{1,\ldots,6\}}-\frac{1}{9414}\sum_j J_{\{1,\ldots,6\}\setminus\{j\}}
+\]
+forces one strict grid witness by exactly the support argument above. The quantities are integrals of terms in one pointwise inequality; separately optimized deletion times cannot be substituted.
+
+\paragraph{Temporal signal model.}
+Let a reference frequency $f_0$ be measured in hertz, time $\tau$ in seconds, and channel phases in cycles. Suppose the phases have the form $w_i f_0\tau+w_i t_0\bmod1$ with a common offset $t_0$. Then $t=f_0\tau+t_0$ gives the model of Theorem~\ref{th:four}. A full reference period allows every prescribed grid time. A shorter acquisition window requires an actual witness inside it. Arbitrary independent channel offsets insert complex factors into the zero-frequency sum; reusing $\Phi(W)$ unchanged would be unjustified. Coherent sampling in instrumentation likewise fixes cycles relative to record length \cite{coherent}; the present test certifies a simultaneous phase event, whereas spectral testing ordinarily estimates distortion or spectral content. If a witness has margin $\epsilon=\min_i\dist{w_it}-1/6>0$, errors bounded by $|\Delta\phi_i|+L|\Delta f_i|<\epsilon$ over $L$ seconds preserve it by the triangle inequality. This estimate assumes calibrated phase and a frequency-error bound; the certificate alone gives no instrument accuracy.
+
+\section{Connections to magnetic mode diagnostics in fusion plasmas}
+\subsection{The angular model and the observable}
+At one physical instant $\tau_0$ consider the finite mode model for a magnetic perturbation
+\[
+ b(\theta,\varphi;\tau_0)=\Re\sum_{(m,n)\in\mathcal I}
+       B_{mn}(\tau_0)e^{i(m\theta-n\varphi)} .
+\]
+Here $m$ and $n$ are signed integers, $\theta$ and $\varphi$ poloidal and toroidal angles in radians. At fixed poloidal angle the factor $e^{im\theta}$ is absorbed into the coefficients. The circle variable $x=\varphi/(2\pi)$ labels a \emph{position at one laboratory time}. A diagnostic array offers a finite set of such positions. In particular an existence theorem for some continuous angle need not provide a coil measurement there. The sign convention for $n$ is immaterial for real symmetric support but matters for recovering a rotating mode.
+
+JET work by Klein et al.\ compares a sparsity-based method with other mode-number analysis techniques for unevenly spaced coils, including analysis of overlapping magnetic fluctuations \cite{jet}. It addresses the inverse problem of inferring spectral components with unknown amplitudes. Seo, Bak and Rhee discuss poloidal-mode identification in KSTAR \cite{kstarconf}; Seo and Bak analyze how coil misalignment affects phase-detection methods \cite{kstar}. A coil measures a component of an electromagnetic signal through its own orientation and transfer function. Poloidal misalignment can mix components. An angular indicator for known modes does not estimate those amplitudes, infer an unknown spectrum or calibrate a coil.
+
+\subsection{Exact quadrature on prescribed coils}
+Let $\varphi_\ell$ be the actual sensor angles. Fix a known finite set $K$ of \emph{positive} angular harmonics of the test observable; its negative support is included by conjugation.
+\begin{proposition}[Positive angular quadrature]\label{prop:coils}
+Normalized nonnegative weights which reproduce the circular mean of every real trigonometric polynomial supported on $\{0\}\cup K\cup(-K)$ exist precisely when
+\[
+ 0\in\operatorname{conv}\left\{
+ (\cos k\varphi_\ell,\sin k\varphi_\ell)_{k\in K}:\ell=1,\ldots,J\right\}.
+\]
+With these weights, a mean strictly above a threshold forces at least one actual sensor position above that threshold.
+\end{proposition}
+\begin{proof}
+Apply exactness to $1,\cos k\varphi,\sin k\varphi$. The resulting equations are exactly a convex combination equal to zero; linearity gives sufficiency. If every sample on the positive-weight support were at most the threshold, its normalized positive average would be also.
+\end{proof}
+Positive discrete cubature and support compression are classical \cite{cubature}. Here the nodes are prescribed by the device. For the product filter $K$ must cover every nonconstant frequency actually present in the product, including sums of input harmonics. A uniformly spaced ring cancels a frequency exactly unless it is divisible by $J$. Consequently modes $n$ and $n+J$ alias, and a constant term cannot be separated from a multiple of $J$ on that grid. Irregular spacing replaces this divisibility test by complex moment equations. In two dimensions the corresponding equation is $\sum w_\ell e^{i(m\theta_\ell-n\varphi_\ell)}=0$ for each supported nonconstant pair. Unmeasured continuous angles supply no additional rows.
+
+\paragraph{An unequal three-position array.}
+Use the archived positions on the unit circle $z_1=1$, $z_2=i$, $z_3=(-3-4i)/5$ and the weights $(3,4,5)/12$. The moment $h_k=(3+4i^k+5z_3^k)/12$ has $h_0=1$, $h_{\pm1}=0$ and $h_2=(-1+2i)/5$. In fact $h_k\ne0$ for every $|k|\ge2$. Indeed $h_k=0$ implies $|3+4i^k|=5$, hence $k$ is odd. For $k\equiv1\bmod4$ this forces $z_3^k=z_3$; for $k\equiv3\bmod4$ it forces $z_3^k=z_3^{-1}$. The number $z_3$ is not a root of unity: its trace $z_3+z_3^{-1}=-6/5$ would then be a rational algebraic integer. Thus only $k=1,-1$ vanish. The example integrates the fundamental exactly and fails even at the second harmonic. It cannot certify a general six-frequency product. If the prescribed angles all lie in $\cos\varphi>0$, even first-harmonic exactness is impossible with nonnegative weights.
+
+\subsection{From angular identity to device hypothesis}
+The angular quadrature identity requires no plasma model. Interpreting its witness as a realizable diagnostic observation additionally requires known angular coordinates and mode support, simultaneous sampling, calibrated channel orientation, gains and phase response, and an observable whose positivity encodes the desired event. If the normalized positive weights have residual moments $h_k$, the error for a \emph{specified} real probe with coefficients $a_k$ is bounded by $2\sum_{k>0}|a_k||h_k|$. A strict margin must also exceed model, measurement and unmodelled-support errors. With unspecified out-of-band power this bound cannot certify a measurement. Availability and accuracy of such a probe on JET or KSTAR remain device-level hypotheses.
+
+Magnetic diagnostics can feed active feedback. Park et al.\ describe measurements, compensation and active mode control on KSTAR \cite{control}. Control of an unstable mode additionally requires its signed phase relative to the actuator, a plant response and a delay model (a delay $\Delta\tau$ contributes $\omega\Delta\tau$ radians). Distance to an integer is unchanged by phase reversal; it cannot determine the sign of a corrective field. Performance in feedback, heating, confinement or stabilization is outside the experimental evidence here.
+
+\section{Limits, open questions and conclusion}
+Three failures delimit the reusable conclusions. Finite-index phase constraints admit spurious points; a failed Fourier inequality can accompany a successful physical time; and exact first-harmonic cubature can leave every higher harmonic uncancelled. Each concerns a different step between arithmetic representation and an observable event.
+
+For R506 the useful next comparison is a uniform nonzero-residue cutoff derived from the full quantitative inequalities in the existing fast-runner literature. For signal work the practical question is whether a certified margin persists for a measured timing record with independent channel errors. For a magnetic probe the first test is to fix an actual coil geometry, a supported observable and its bandwidth, solve the positive-weight equations and compare the certified error with held-out calibrated data. A mode-reconstruction accuracy or control experiment would require a separately defined endpoint. The present conclusions are exact about one clock and one finite support; those are the two pieces of information a proposed application must supply.
+
+\paragraph{Provenance and assistance.} OpenAI Codex assisted with source extraction, mathematical exposition, checking the worked examples and producing the publication files. The archived NEON proposal is credited for the first filter. This companion has no external peer review, proof-kernel certification or device-data validation.
+
+\raggedright\bibliographystyle{plain}\bibliography{REFERENCES}
+\appendix
+\section{How to check the claims}
+The supplementary \emph{Theorem catalogue} gives the hypotheses, arity, conclusion and source line range for each of the 44 IDs. The parallel \emph{Prior-art comparison} gives the grade and its basis for the same ID. Exact original passages for the central results are in the supplementary file \nolinkurl{core_sources.txt}. The accompanying Python programs use only the standard library. They evaluate the zero Fourier coefficient by integer convolution, check the continuous-time controls by piecewise-affine maximization, and replay the rational three-node calculation. The scope of a control is one specified input. The algebraic proofs above supply the universal quantifiers. See the reproducibility guide for commands and expected results.
+
+\subsection*{Exact values and the sign convention}
+For the positive and negative controls in Section 6, respectively, the values of the \emph{excess over the bad-arc threshold} are
+\[
+ \frac{16809132544230848770325}{608391372360835094737321984},
+ \qquad
+ -\frac{53921306896667926606585475}{311496382648747568505508855808}.
+\]
+To reproduce these values, expand the Laurent polynomial for the square filter with $u=(z+z^{-1})/2$. Starting from a unit mass at exponent zero, for each speed $w$ add $92416c_k$ times the mass at exponent $s$ to exponent $s+kw$ in a fresh array. Divide the final mass at zero by $92416^6$ and subtract $1/5776$. No gridded approximation to the integral enters this calculation. For an independent small-input maximum check include all cusps $j/(2w_i)$ and all opposing contacts $j/(w_i+w_l)$ with $i\ne l$, retaining a point only through its height on the entire input. Away from a cusp a positive local peak requires opposite active slopes; this gives completeness of the time list. The two examples answer different questions: a positive certificate gives a witness, while the continuous maximum on the negative control quantifies what this filter misses.
+
+For the fast-frequency comparison, preprint Lemma 10.1 of Kravitz centres $u_j\equiv Q\tau_j\bmod1$ in $(-1/2,1/2]$. Its displayed selection uses the largest speeds $v_{\rho_j},v_{\lambda_j}$ with residues $L,1-L$ at the core time, respectively, and the quantities $v_{\rho_j}(L-u_j)$ and $v_{\lambda_j}(L+u_j)$. In Theorem~\ref{th:fast} our left and right quantities are $a_j(\mu+x_j)$ and $b_j(\mu-x_j)$, obtained by evaluating the two displayed physical intersections. Coincidence of the zero-class formula does not establish termwise equivalence on the signed nonzero classes. The comparison of cutoffs is independent of such an identification.
+
+\subsection*{Tests an external reader can make}
+First, take the nonprimitive test row $(2,-2)$ and evaluate it on $(1/2,0)$; its phase test passes at a point outside the target orbit. Second, replace a uniform synthetic angular ring by the three prescribed locations in Section 7 and set the probe to the second harmonic; the nonzero moment is observable even with exact arithmetic. Third, reverse the phase of a single complex mode. The distance-to-integer criterion is invariant, while a signed quadrature component changes sign. The last experiment separates a phase-clearance certificate from a feedback law before any device fit is attempted.
+
+\end{document}
+
