@@ -8,6 +8,22 @@ The main preprint presents a computer-assisted proof of Cordella’s Conjecture 
 
 [Read the proof (PDF)](papers/MAIN_PROOF.pdf) · [Precise statement](docs/theorem.md) · [Report a proof gap, counterexample or reproduction failure](https://github.com/loveisgift2-ops/cordella-six-speed-proof/issues/new/choose)
 
+## What version 2.1 proves
+
+[Read the v2.1 manuscript and proof package](https://doi.org/10.5281/zenodo.24688489).
+
+This computer-assisted manuscript classifies all primitive sets of six distinct positive integer speeds whose maximum loneliness is below one sixth: three critical families and exactly nine sporadic sets. It does not assume that the reduced denominator of the attained value is odd.
+
+| [Cordella’s §6](https://arxiv.org/abs/2609.03444) | Scope of the result |
+|---|---|
+| **Theorem 6.1** | The nine sporadic sets exhaust the complement of the three families and add no new values to the family spectrum. |
+| **Conjecture 6.2** | The reduced denominator of the attained value is odd throughout this range. The denominator of an attaining time is a different quantity. |
+| **Question 6.5** | The proof uses the three critical families and does not supply the requested classification-free argument. |
+| **Question 6.6** | For primitive six-speed inputs in scope with reduced value denominator q, the largest speed is at most 3q − 15. The additive constant 15 is optimal. |
+| **Question 6.7** | For primitive six-speed inputs outside the critical families, the sharp largest speed is 46 and the sharp sum is 77. Both are attained by (1, 3, 4, 5, 18, 46). |
+
+The answers to Questions 6.6 and 6.7 are for six speeds; this manuscript does not make a general claim for arbitrary numbers of speeds.
+
 ## Read the argument
 
 The large-sum reconstruction uses integer relations and returns to the original six speeds at a common time. A modular classification and exact-arithmetic certificates handle the finite range. The Cross-210 terminal step computes continuous maxima for twelve explicit inputs. Coverage of all inputs rests on additional analytic and finite arguments in the manuscript. The [proof guide](docs/proof-architecture.md) identifies which steps carry those obligations.
